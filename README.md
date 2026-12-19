@@ -32,6 +32,17 @@ Runtime: Python 3.x
 ## API Route
 GET /greet
 
+## Project Screenshots
+
+### 1. Live Website
+![Live Website](screenshots/live-website.png)
+
+### 2. AWS Lambda Test
+![Lambda Test](screenshots/lambda-test.png)
+
+### 3. API Gateway
+![API Gateway](screenshots/api-gateway.png)
+
 ## Example Output
 Hello Anant! Welcome to AWS Serverless Computing.
 
