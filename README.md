@@ -12,6 +12,13 @@ This project is a serverless greeting application developed using AWS services. 
 ## Project Architecture
 User -> Amazon S3 Website -> API Gateway -> AWS Lambda -> Greeting Response
 
+## Technologies Used
+- Python 3
+- HTML and CSS
+- Amazon S3
+- AWS Lambda
+- Amazon API Gateway
+
 ## Features
 - Simple web interface
 - Personalized greeting messages
