@@ -1,2 +1,39 @@
-# aws-serverless-greeting-app
-A serverless greeting application built using AWS Lambda, API Gateway and Amazon S3.
+
+# AWS Serverless Greeting App
+
+## Project Overview
+This project is a serverless greeting application developed using AWS services. Users can enter their name on a website and receive a personalized greeting.
+
+## AWS Services Used
+- Amazon S3 – Hosting the static website
+- AWS Lambda – Executing Python backend code
+- Amazon API Gateway – Providing an HTTP API endpoint
+
+## Project Architecture
+User -> Amazon S3 Website -> API Gateway -> AWS Lambda -> Greeting Response
+
+## Features
+- Simple web interface
+- Personalized greeting messages
+- Serverless backend using AWS Lambda
+- HTTP API integration using API Gateway
+
+## How It Works
+1. The user opens the website hosted on Amazon S3.
+2. The user enters a name.
+3. The website sends a GET request to API Gateway.
+4. API Gateway invokes the Lambda function.
+5. Lambda generates a personalized greeting.
+6. The response is displayed on the website.
+
+## Lambda Function
+Runtime: Python 3.x
+
+## API Route
+GET /greet
+
+## Example Output
+Hello Anant! Welcome to AWS Serverless Computing.
+
+## Project Status
+Successfully deployed and tested.

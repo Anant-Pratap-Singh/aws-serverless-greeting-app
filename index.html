@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Serverless Greeting App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f1f5f9;
+            padding: 70px 15px;
+        }
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        input, button {
+            padding: 12px;
+            margin: 8px;
+            border-radius: 6px;
+        }
+        button {
+            background: #ff9900;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AWS Serverless Greeting App</h1>
+        <p>Powered by AWS Lambda and API Gateway</p>
+
+        <input type="text" id="name" placeholder="Enter your name">
+        <button onclick="getGreeting()">Get Greeting</button>
+
+        <p id="result"></p>
+    </div>
+        
+<script>
+async function getGreeting() {
+    const name = document.getElementById("name").value.trim() || "Anant";
+    const result = document.getElementById("result");
+
+    result.textContent = "Connecting to AWS Lambda...";
+
+    const apiUrl = "https://m776s7ri55.execute-api.us-east-1.amazonaws.com/greet?name=";
+
+    try {
+        const response = await fetch(
+            apiUrl + encodeURIComponent(name)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error("HTTP error: " + response.status);
+        }
+
+        result.textContent = data.message;
+    } catch (error) {
+        result.textContent = "Error: " + error.message;
+        console.error("API error:", error);
+    }
+}
+</script>
+
+</body>
+</html>
